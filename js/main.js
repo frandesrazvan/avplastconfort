@@ -18,7 +18,7 @@ function loadImage(imgId, filename) {
 window.addEventListener('DOMContentLoaded', function() {
     // Load logo and owner photos
     loadImage('logoImg', 'images/logo/logo.png');
-    loadImage('owner11Img', 'images/team/owner11.png');
+    loadImage('owner1Img', 'images/team/owner1.png');
     loadImage('owner2Img', 'images/team/owner2.png');
 
     // Mobile menu toggle
@@ -77,14 +77,5 @@ window.addEventListener('DOMContentLoaded', function() {
         });
     });
 
-    // Form submission handler
-    const form = document.querySelector('form');
-    if (form) {
-        form.addEventListener('submit', function(e) {
-            e.preventDefault();
-            alert('Mulțumim! Mesajul tău a fost trimis. Te vom contacta în cel mai scurt timp posibil!');
-            this.reset();
-        });
-    }
 });
 
