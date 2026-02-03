@@ -80,10 +80,36 @@ php -S localhost:8000
    - Install Vercel CLI: `npm i -g vercel`
    - Run: `vercel`
 
-3. **GitHub Pages**
-   - Push to GitHub repository
-   - Enable GitHub Pages in repository settings
-   - Select main branch
+3. **GitHub Pages** (Recommended)
+   
+   **Step-by-step deployment:**
+   
+   1. **Push your code to GitHub:**
+      ```bash
+      git add .
+      git commit -m "Initial commit"
+      git push origin main
+      ```
+   
+   2. **Enable GitHub Pages:**
+      - Go to your repository on GitHub
+      - Click on **Settings** (top menu)
+      - Scroll down to **Pages** in the left sidebar
+      - Under **Source**, select:
+        - **Branch**: `main`
+        - **Folder**: `/ (root)`
+      - Click **Save**
+   
+   3. **Wait for deployment:**
+      - GitHub will build and deploy your site (usually takes 1-2 minutes)
+      - You'll see a green checkmark when it's ready
+      - Your site will be available at: `https://[your-username].github.io/[repository-name]`
+   
+   4. **Custom domain (optional):**
+      - In the same Pages settings, you can add a custom domain
+      - Add a `CNAME` file in the root with your domain name
+   
+   **Note:** Make sure `index.html` is in the root of your repository!
 
 4. **Traditional Web Hosting**
    - Upload all files via FTP/SFTP
