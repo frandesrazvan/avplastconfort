@@ -79,3 +79,91 @@ window.addEventListener('DOMContentLoaded', function() {
 
 });
 
+// Reviews scroll functionality
+(function() {
+    const reviewsContainer = document.querySelector('.reviews-scroll-container');
+    const scrollLeftBtn = document.querySelector('.scroll-btn.scroll-left');
+    const scrollRightBtn = document.querySelector('.scroll-btn.scroll-right');
+
+    if (reviewsContainer && scrollLeftBtn && scrollRightBtn) {
+        // Calculate scroll amount based on card width + gap
+        function getScrollAmount() {
+            const isMobile = window.innerWidth <= 768;
+            const isSmallMobile = window.innerWidth <= 480;
+            
+            if (isSmallMobile) {
+                return 300; // 280px card + 20px gap
+            } else if (isMobile) {
+                return 350; // 320px card + 30px gap
+            } else {
+                return 470; // 450px card + 20px gap
+            }
+        }
+
+        scrollLeftBtn.addEventListener('click', function() {
+            reviewsContainer.scrollBy({
+                left: -getScrollAmount(),
+                behavior: 'smooth'
+            });
+        });
+
+        scrollRightBtn.addEventListener('click', function() {
+            reviewsContainer.scrollBy({
+                left: getScrollAmount(),
+                behavior: 'smooth'
+            });
+        });
+
+        // Update button states based on scroll position
+        function updateScrollButtons() {
+            const scrollLeft = reviewsContainer.scrollLeft;
+            const scrollWidth = reviewsContainer.scrollWidth;
+            const clientWidth = reviewsContainer.clientWidth;
+
+            // Disable left button at the start
+            scrollLeftBtn.disabled = scrollLeft <= 0;
+
+            // Disable right button at the end (with 1px tolerance)
+            scrollRightBtn.disabled = scrollLeft + clientWidth >= scrollWidth - 1;
+        }
+
+        // Initial button state
+        updateScrollButtons();
+
+        // Update button state on scroll
+        reviewsContainer.addEventListener('scroll', updateScrollButtons);
+
+        // Update button state on window resize
+        window.addEventListener('resize', updateScrollButtons);
+
+        // Touch/swipe support for mobile
+        let isDown = false;
+        let startX;
+        let scrollLeftStart;
+
+        reviewsContainer.addEventListener('mousedown', (e) => {
+            isDown = true;
+            reviewsContainer.style.cursor = 'grabbing';
+            startX = e.pageX - reviewsContainer.offsetLeft;
+            scrollLeftStart = reviewsContainer.scrollLeft;
+        });
+
+        reviewsContainer.addEventListener('mouseleave', () => {
+            isDown = false;
+            reviewsContainer.style.cursor = 'grab';
+        });
+
+        reviewsContainer.addEventListener('mouseup', () => {
+            isDown = false;
+            reviewsContainer.style.cursor = 'grab';
+        });
+
+        reviewsContainer.addEventListener('mousemove', (e) => {
+            if (!isDown) return;
+            e.preventDefault();
+            const x = e.pageX - reviewsContainer.offsetLeft;
+            const walk = (x - startX) * 2; // Scroll speed multiplier
+            reviewsContainer.scrollLeft = scrollLeftStart - walk;
+        });
+    }
+})();
