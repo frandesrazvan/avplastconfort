@@ -1,10 +1,8 @@
-# Deployment Guide - Free Hosting Options
+# Deployment Guide - AV PLAST CONFORT
+
+Complete deployment guide for the AV PLAST CONFORT website.
 
 ## 🚀 Quick Deployment Options (All Free!)
-
-If GitHub Pages is queued or slow, here are excellent alternatives:
-
----
 
 ## Option 1: Netlify (Recommended - Fastest & Easiest)
 
@@ -87,7 +85,40 @@ If GitHub Pages is queued or slow, here are excellent alternatives:
 
 ---
 
-## Option 4: Render (Simple & Reliable)
+## Option 4: GitHub Pages
+
+### Step-by-step deployment:
+
+1. **Push your code to GitHub:**
+   ```bash
+   git add .
+   git commit -m "Initial commit"
+   git push origin main
+   ```
+
+2. **Enable GitHub Pages:**
+   - Go to your repository on GitHub
+   - Click on **Settings** (top menu)
+   - Scroll down to **Pages** in the left sidebar
+   - Under **Source**, select:
+     - **Branch**: `main`
+     - **Folder**: `/ (root)`
+   - Click **Save**
+
+3. **Wait for deployment:**
+   - GitHub will build and deploy your site (usually takes 1-2 minutes)
+   - You'll see a green checkmark when it's ready
+   - Your site will be available at: `https://[your-username].github.io/[repository-name]`
+
+4. **Custom domain (optional):**
+   - In the same Pages settings, you can add a custom domain
+   - Add a `CNAME` file in the root with your domain name
+
+**Note:** Make sure `index.html` is in the root of your repository!
+
+---
+
+## Option 5: Render (Simple & Reliable)
 
 ### Deploy in 3 Minutes:
 
@@ -113,7 +144,7 @@ If GitHub Pages is queued or slow, here are excellent alternatives:
 
 ---
 
-## Option 5: Surge.sh (Command Line - Super Fast)
+## Option 6: Surge.sh (Command Line - Super Fast)
 
 ### Deploy in 1 Minute:
 
@@ -148,6 +179,7 @@ If GitHub Pages is queued or slow, here are excellent alternatives:
 | **Netlify** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ✅ Free | ✅ Yes |
 | **Vercel** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ✅ Free | ✅ Yes |
 | **Cloudflare Pages** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ✅ Free | ✅ Yes |
+| **GitHub Pages** | ⭐⭐⭐⭐ | ⭐⭐⭐⭐ | ✅ Free | ✅ Yes |
 | **Render** | ⭐⭐⭐⭐ | ⭐⭐⭐⭐⭐ | ✅ Free | ✅ Yes |
 | **Surge** | ⭐⭐⭐⭐⭐ | ⭐⭐⭐ | ✅ Free | ❌ No |
 
@@ -163,101 +195,105 @@ If GitHub Pages is queued or slow, here are excellent alternatives:
 
 ---
 
-# GitHub Pages Deployment Guide
+## Pre-deployment Checklist
 
-## Quick Start
+- [x] All files organized in proper folder structure
+- [ ] Optimize all images (compress for web)
+- [ ] Update contact information (email, phone)
+- [ ] Test all links and forms
+- [ ] Verify all images load correctly
+- [ ] Test on multiple browsers (Chrome, Firefox, Safari, Edge)
+- [ ] Test responsive design on mobile devices
+- [ ] Update meta tags with actual domain
+- [ ] Set up analytics (Google Analytics, etc.)
+- [ ] Configure form submission email (FormSubmit)
+- [ ] Verify all internal links work correctly
+- [ ] Check that all pages are accessible
 
-After merging your code to the `main` branch, follow these steps:
+---
 
-## Method 1: Using GitHub Web Interface (Easiest)
+## File Structure for Deployment
 
-### Step 1: Enable GitHub Pages
+Ensure your deployment includes:
 
-1. Go to your GitHub repository
-2. Click on **Settings** (located in the top menu bar)
-3. Scroll down to **Pages** in the left sidebar
-4. Under **Source**, select:
-   - **Branch**: `main`
-   - **Folder**: `/ (root)` 
-5. Click **Save**
-
-### Step 2: Wait for Deployment
-
-- GitHub will automatically build and deploy your site
-- This usually takes 1-2 minutes
-- You'll see a green checkmark ✓ when deployment is complete
-- A message will appear: "Your site is live at `https://[username].github.io/[repo-name]`"
-
-### Step 3: Access Your Site
-
-Your website will be available at:
 ```
-https://[your-username].github.io/[repository-name]
+/
+├── index.html
+├── css/
+│   └── styles.css
+├── js/
+│   └── main.js
+├── images/
+│   ├── logo/
+│   ├── hero/
+│   ├── products/
+│   ├── portfolio/
+│   └── team/
+├── pages/
+│   ├── garantie.html
+│   ├── montaj.html
+│   ├── service.html
+│   ├── termeni-si-conditii.html
+│   └── projects/
+│       └── (6 project files)
+└── README.md
 ```
 
-For example, if your username is `johndoe` and repository is `avplastconfort`:
-```
-https://johndoe.github.io/avplastconfort
-```
+**Important:** All file paths are relative, so the structure must be maintained.
 
-## Method 2: Using GitHub Actions (Advanced)
-
-If you want more control, you can create a GitHub Actions workflow:
-
-1. Create `.github/workflows/deploy.yml`:
-```yaml
-name: Deploy to GitHub Pages
-
-on:
-  push:
-    branches:
-      - main
-
-jobs:
-  deploy:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v3
-      - name: Deploy
-        uses: peaceiris/actions-gh-pages@v3
-        with:
-          github_token: ${{ secrets.GITHUB_TOKEN }}
-          publish_dir: ./
-```
+---
 
 ## Troubleshooting
 
 ### Site Not Loading?
 
-1. **Check the branch**: Make sure you selected `main` branch
-2. **Check the folder**: Should be `/ (root)`
-3. **Check file structure**: `index.html` must be in the root directory
-4. **Wait a bit**: Sometimes it takes 5-10 minutes for the first deployment
-5. **Check Actions tab**: Look for any build errors
-
-### 404 Error?
-
-- Make sure `index.html` is in the root of your repository
-- Check that all file paths are relative (not absolute)
-- Verify all images and assets are committed to the repository
+1. **Check the file structure**: `index.html` must be in the root directory
+2. **Check file paths**: All paths should be relative (not absolute)
+3. **Check images**: Verify all image files are committed
+4. **Clear browser cache**: Ctrl+F5 or Cmd+Shift+R
+5. **Check browser console**: Look for 404 errors
 
 ### Images Not Loading?
 
-- Check that image paths are correct (should be relative like `images/logo/logo.png`)
+- Check that image paths are correct (relative paths like `images/logo/logo.png`)
 - Make sure all image files are committed to the repository
-- Clear browser cache (Ctrl+F5 or Cmd+Shift+R)
+- Verify folder structure matches the paths in HTML
+
+### Links Not Working?
+
+- Verify all internal links use relative paths
+- Check that file structure matches link paths
+- Ensure all HTML files are in correct directories
+
+### Form Not Working?
+
+- Verify FormSubmit email is correct in `index.html`
+- Check browser console for JavaScript errors
+- Ensure `js/main.js` is loading correctly
+
+---
 
 ## Custom Domain Setup
 
-1. In GitHub Pages settings, enter your custom domain
-2. Add a `CNAME` file in the root of your repository with your domain:
+### For Netlify/Vercel/Cloudflare:
+
+1. Add your domain in platform settings
+2. Update DNS records:
+   - Type: `CNAME`
+   - Name: `@` or `www`
+   - Value: Platform-provided URL
+3. SSL certificate is automatically provisioned
+
+### For GitHub Pages:
+
+1. In Pages settings, enter your custom domain
+2. Add a `CNAME` file in the root with your domain:
    ```
    example.com
    ```
-3. Configure DNS records with your domain provider:
-   - Type: `CNAME`
-   - Name: `@` or `www`
-   - Value: `[username].github.io`
+3. Configure DNS records with your domain provider
+
+---
 
 ## Updating Your Site
 
@@ -270,19 +306,24 @@ After making changes:
    git push origin main
    ```
 
-2. GitHub Pages will automatically rebuild and deploy (usually within 1-2 minutes)
+2. Platform will automatically rebuild and deploy (usually within 1-2 minutes)
+
+---
 
 ## Important Notes
 
 - ✅ `index.html` must be in the root directory
 - ✅ All file paths should be relative (not absolute)
-- ✅ GitHub Pages supports static HTML, CSS, and JavaScript
+- ✅ Static hosting supports HTML, CSS, and JavaScript only
 - ✅ No server-side code (PHP, Python, etc.) will work
-- ✅ HTTPS is enabled by default
+- ✅ HTTPS is enabled by default on all platforms
 - ✅ Free for public repositories
+
+---
 
 ## Need Help?
 
+- [Netlify Documentation](https://docs.netlify.com/)
+- [Vercel Documentation](https://vercel.com/docs)
 - [GitHub Pages Documentation](https://docs.github.com/en/pages)
-- [GitHub Community Forum](https://github.community/)
-
+- [Cloudflare Pages Documentation](https://developers.cloudflare.com/pages/)

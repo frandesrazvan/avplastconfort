@@ -9,7 +9,7 @@ function loadImage(imgId, filename) {
     if (img) {
         img.src = filename;
         img.onerror = function() {
-            console.log(`Could not load ${filename}`);
+            // Image failed to load - handle silently
         };
     }
 }
@@ -164,6 +164,85 @@ window.addEventListener('DOMContentLoaded', function() {
             const x = e.pageX - reviewsContainer.offsetLeft;
             const walk = (x - startX) * 2; // Scroll speed multiplier
             reviewsContainer.scrollLeft = scrollLeftStart - walk;
+        });
+    }
+})();
+
+// Form submission handler
+(function() {
+    const contactForm = document.getElementById('contactForm');
+    const successModal = document.getElementById('successModal');
+    const closeModalBtn = document.getElementById('closeSuccessModal');
+    const submitButton = contactForm ? contactForm.querySelector('.submit-button') : null;
+
+    if (contactForm && successModal) {
+        // Handle form submission
+        contactForm.addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            if (!submitButton) return;
+            
+            // Disable button and show loading state
+            submitButton.disabled = true;
+            submitButton.classList.add('loading');
+            submitButton.textContent = 'Se trimite...';
+
+            try {
+                // Get form data
+                const formData = new FormData(contactForm);
+                
+                // Submit to FormSubmit
+                const response = await fetch(contactForm.action, {
+                    method: 'POST',
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    // Show success modal
+                    successModal.classList.add('active');
+                    document.body.style.overflow = 'hidden';
+                    
+                    // Reset form
+                    contactForm.reset();
+                } else {
+                    throw new Error('Form submission failed');
+                }
+            } catch (error) {
+                console.error('Error submitting form:', error);
+                alert('A apărut o eroare la trimiterea mesajului. Te rugăm să încerci din nou sau să ne contactezi direct la telefon.');
+            } finally {
+                // Re-enable button
+                submitButton.disabled = false;
+                submitButton.classList.remove('loading');
+                submitButton.textContent = 'Trimite Cererea';
+            }
+        });
+
+        // Close modal handlers
+        if (closeModalBtn) {
+            closeModalBtn.addEventListener('click', function() {
+                successModal.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        }
+
+        // Close modal when clicking outside
+        successModal.addEventListener('click', function(e) {
+            if (e.target === successModal) {
+                successModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Close modal with Escape key
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape' && successModal.classList.contains('active')) {
+                successModal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
         });
     }
 })();

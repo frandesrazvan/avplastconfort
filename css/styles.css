@@ -1560,3 +1560,352 @@ footer {
         font-size: 0.85rem;
     }
 }
+
+/* Success Modal */
+.success-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    z-index: 10000;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.3s ease;
+}
+
+.success-modal.active {
+    display: flex;
+}
+
+.success-modal-content {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 20px;
+    max-width: 500px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideUp 0.4s ease;
+    position: relative;
+}
+
+.success-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+    color: var(--white);
+    font-size: 3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    font-weight: 700;
+    box-shadow: 0 8px 25px rgba(16, 185, 129, 0.3);
+}
+
+.success-modal-content h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.success-modal-content p {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+.success-modal-close {
+    background: var(--primary-light);
+    color: var(--white);
+    padding: 1rem 2.5rem;
+    border: none;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+}
+
+.success-modal-close:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px var(--shadow-md);
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form loading state */
+.submit-button.loading {
+    opacity: 0.7;
+    cursor: not-allowed;
+    position: relative;
+}
+
+.submit-button.loading::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    top: 50%;
+    left: 50%;
+    margin-left: -10px;
+    margin-top: -10px;
+    border: 3px solid rgba(255, 255, 255, 0.3);
+    border-top-color: var(--white);
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@media (max-width: 768px) {
+    .success-modal-content {
+        padding: 2rem 1.5rem;
+        margin: 1rem;
+    }
+    
+    .success-icon {
+        width: 60px;
+        height: 60px;
+        font-size: 2.5rem;
+    }
+    
+    .success-modal-content h2 {
+        font-size: 1.5rem;
+    }
+    
+    .success-modal-content p {
+        font-size: 1rem;
+    }
+}
+
+/* Info Pages (Garanție, Montaj, Service, Termeni) */
+.info-page {
+    margin-top: 85px;
+    padding: 5rem 2rem 6rem;
+    background: var(--bg-light);
+    min-height: calc(100vh - 85px);
+}
+
+.info-page-container {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.info-page-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.info-page-header h1 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 3rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-weight: 800;
+}
+
+.info-page-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-light);
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.info-content {
+    background: var(--white);
+    padding: 3rem;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.info-section {
+    margin-bottom: 3rem;
+}
+
+.info-section:last-child {
+    margin-bottom: 0;
+}
+
+.info-section h2 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 2rem;
+    color: var(--primary);
+    margin-bottom: 1rem;
+    font-weight: 700;
+}
+
+.info-section h3 {
+    font-family: 'Poppins', sans-serif;
+    font-size: 1.4rem;
+    color: var(--primary);
+    margin-top: 1.5rem;
+    margin-bottom: 0.8rem;
+    font-weight: 600;
+}
+
+.info-section p {
+    color: var(--text-dark);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+    font-size: 1.05rem;
+}
+
+.info-list {
+    list-style: none;
+    padding-left: 0;
+    margin: 1.5rem 0;
+}
+
+.info-list li {
+    padding: 0.8rem 0;
+    padding-left: 2rem;
+    position: relative;
+    color: var(--text-dark);
+    line-height: 1.7;
+}
+
+.info-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--primary-light);
+    font-weight: 700;
+    font-size: 1.2rem;
+}
+
+.info-list li a {
+    color: var(--primary-light);
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.info-list li a:hover {
+    color: var(--primary-dark);
+    text-decoration: underline;
+}
+
+.info-cta {
+    background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+    padding: 3rem;
+    border-radius: 20px;
+    text-align: center;
+    margin-top: 3rem;
+    color: var(--white);
+}
+
+.info-cta h2 {
+    color: var(--white);
+    margin-bottom: 1rem;
+}
+
+.info-cta p {
+    color: rgba(255, 255, 255, 0.9);
+    margin-bottom: 2rem;
+    font-size: 1.1rem;
+}
+
+.info-cta .btn-primary {
+    background: var(--accent-light);
+    color: var(--primary-dark);
+    padding: 1.2rem 2.5rem;
+    border-radius: 35px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: all 0.3s ease;
+    border: 2px solid var(--accent-light);
+    font-size: 1.05rem;
+    display: inline-block;
+}
+
+.info-cta .btn-primary:hover {
+    background: var(--white);
+    color: var(--primary-dark);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(96, 165, 250, 0.4);
+}
+
+/* Mobile responsive for info pages */
+@media (max-width: 768px) {
+    .info-page {
+        margin-top: 70px;
+        padding: 3rem 1.5rem 4rem;
+    }
+    
+    .info-page-header h1 {
+        font-size: 2rem;
+    }
+    
+    .info-page-subtitle {
+        font-size: 1.1rem;
+    }
+    
+    .info-content {
+        padding: 2rem 1.5rem;
+    }
+    
+    .info-section h2 {
+        font-size: 1.6rem;
+    }
+    
+    .info-section h3 {
+        font-size: 1.2rem;
+    }
+    
+    .info-section p {
+        font-size: 1rem;
+    }
+    
+    .info-cta {
+        padding: 2rem 1.5rem;
+    }
+    
+    .info-cta h2 {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .info-page {
+        padding: 2rem 1rem 3rem;
+    }
+    
+    .info-page-header h1 {
+        font-size: 1.8rem;
+    }
+    
+    .info-content {
+        padding: 1.5rem 1rem;
+    }
+    
+    .info-section {
+        margin-bottom: 2rem;
+    }
+    
+    .info-list li {
+        padding-left: 1.5rem;
+        font-size: 0.95rem;
+    }
+}

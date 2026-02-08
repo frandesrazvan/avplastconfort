@@ -180,7 +180,7 @@
                 <p>Fiecare proiect este o mândrie pentru echipa noastră</p>
             </div>
             <div class="portfolio-grid">
-                <a href="proiect-casa-moderna-somusca.html" class="portfolio-item-link">
+                <a href="pages/projects/proiect-casa-moderna-somusca.html" class="portfolio-item-link">
                     <div class="portfolio-item">
                         <div class="portfolio-image">
                             <img src="images/portfolio/portfolio-1.jpg" alt="Casă Modernă Somușca">
@@ -192,7 +192,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="proiect-apartament-centru.html" class="portfolio-item-link">
+                <a href="pages/projects/proiect-apartament-centru.html" class="portfolio-item-link">
                     <div class="portfolio-item">
                         <div class="portfolio-image">
                             <img src="images/portfolio/portfolio-2.jpg" alt="Apartament Centru">
@@ -204,7 +204,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="proiect-vila-premium-tudor.html" class="portfolio-item-link">
+                <a href="pages/projects/proiect-vila-premium-tudor.html" class="portfolio-item-link">
                     <div class="portfolio-item">
                         <div class="portfolio-image">
                             <img src="images/portfolio/portfolio-3.jpg" alt="Vilă Premium Tudor">
@@ -216,7 +216,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="proiect-spatiu-comercial.html" class="portfolio-item-link">
+                <a href="pages/projects/proiect-spatiu-comercial.html" class="portfolio-item-link">
                     <div class="portfolio-item">
                         <div class="portfolio-image">
                             <img src="images/portfolio/portfolio-4.jpg" alt="Spațiu Comercial">
@@ -228,7 +228,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="proiect-casa-traditionala.html" class="portfolio-item-link">
+                <a href="pages/projects/proiect-casa-traditionala.html" class="portfolio-item-link">
                     <div class="portfolio-item">
                         <div class="portfolio-image">
                             <img src="images/portfolio/portfolio-5.jpg" alt="Casă Tradițională">
@@ -240,7 +240,7 @@
                         </div>
                     </div>
                 </a>
-                <a href="proiect-inchidere-terasa.html" class="portfolio-item-link">
+                <a href="pages/projects/proiect-inchidere-terasa.html" class="portfolio-item-link">
                     <div class="portfolio-item">
                         <div class="portfolio-image">
                             <img src="images/portfolio/portfolio-6.jpg" alt="Închidere Terasă">
@@ -426,11 +426,12 @@
                 </ul>
             </div>
             <div class="contact-form">
-                <form action="https://formsubmit.co/frandesrazvan00@gmail.com" method="POST" accept-charset="UTF-8">
+                <form id="contactForm" action="https://formsubmit.co/frandesrazvan00@gmail.com" method="POST" accept-charset="UTF-8">
                     <!-- FormSubmit configuration (free email forwarding) -->
                     <input type="hidden" name="_subject" value="Mesaj nou de pe site - AV PLAST CONFORT">
                     <input type="hidden" name="_captcha" value="false">
                     <input type="hidden" name="_template" value="table">
+                    <input type="hidden" name="_next" value="">
 
                     <div class="form-group">
                         <label for="name">Nume și Prenume *</label>
@@ -475,6 +476,7 @@
                 <ul>
                     <li><a href="#echipa">Despre Noi</a></li>
                     <li><a href="#portofoliu">Portofoliu</a></li>
+                    <li><a href="#recenzii">Recenzii</a></li>
                     <li><a href="#avantaje">De Ce Noi</a></li>
                     <li><a href="#contact">Contact</a></li>
                 </ul>
@@ -482,10 +484,10 @@
             <div class="footer-section">
                 <h4>Informații</h4>
                 <ul>
-                    <li><a href="#">Garanție</a></li>
-                    <li><a href="#">Montaj</a></li>
-                    <li><a href="#">Service</a></li>
-                    <li><a href="#">Termeni și Condiții</a></li>
+                    <li><a href="pages/garantie.html">Garanție</a></li>
+                    <li><a href="pages/montaj.html">Montaj</a></li>
+                    <li><a href="pages/service.html">Service</a></li>
+                    <li><a href="pages/termeni-si-conditii.html">Termeni și Condiții</a></li>
                 </ul>
             </div>
         </div>
@@ -496,6 +498,16 @@
 
     <!-- Floating CTA -->
     <a href="tel:+40757472980" class="floating-cta">📞 Sună Acum!</a>
+
+    <!-- Success Modal -->
+    <div id="successModal" class="success-modal">
+        <div class="success-modal-content">
+            <div class="success-icon">✓</div>
+            <h2>Mulțumim!</h2>
+            <p>Mesajul tău a fost trimis cu succes. Te vom contacta în cel mai scurt timp posibil.</p>
+            <button class="success-modal-close" id="closeSuccessModal">Închide</button>
+        </div>
+    </div>
 
     <script src="js/main.js"></script>
 </body>

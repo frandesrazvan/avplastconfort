@@ -6,41 +6,57 @@ Professional website for AV PLAST CONFORT - Premium Windows and Doors company ba
 
 ```
 avplastconfort/
-├── index.html              # Main HTML file
+├── index.html                      # Main homepage
 ├── css/
-│   └── styles.css         # All styles and CSS
+│   └── styles.css                 # All styles and CSS
 ├── js/
-│   └── main.js           # JavaScript functionality
+│   └── main.js                    # JavaScript functionality
 ├── images/
 │   ├── logo/
-│   │   └── logo.png      # Company logo
+│   │   └── logo.png               # Company logo
 │   ├── hero/
-│   │   └── hero-image.jpg # Hero section image
-│   ├── products/
-│   │   ├── product-pvc.jpg
-│   │   ├── product-aluminiu.jpg
-│   │   ├── product-usi-intrare.jpg
-│   │   └── product-usi-culisante.jpg
-│   ├── portfolio/
-│   │   ├── portfolio-1.jpg
-│   │   ├── portfolio-2.jpg
-│   │   ├── portfolio-3.jpg
-│   │   ├── portfolio-4.jpg
-│   │   ├── portfolio-5.jpg
-│   │   └── portfolio-6.jpg
-│   └── team/
-│       ├── owner1.png
-│       └── owner2.png
-└── README.md
+│   │   └── hero-image.jpg         # Hero section image
+│   ├── products/                  # Product images
+│   ├── portfolio/                 # Portfolio project images
+│   └── team/                      # Team member photos
+├── pages/
+│   ├── garantie.html              # Warranty information page
+│   ├── montaj.html                # Installation services page
+│   ├── service.html               # Post-sale service page
+│   ├── termeni-si-conditii.html   # Terms and conditions page
+│   └── projects/                  # Project detail pages
+│       ├── proiect-casa-moderna-somusca.html
+│       ├── proiect-apartament-centru.html
+│       ├── proiect-vila-premium-tudor.html
+│       ├── proiect-spatiu-comercial.html
+│       ├── proiect-casa-traditionala.html
+│       └── proiect-inchidere-terasa.html
+├── README.md
+└── DEPLOYMENT.md
 ```
 
 ## Features
 
-- **Responsive Design**: Fully responsive layout that works on all devices
-- **Modern UI/UX**: Clean, professional design with smooth animations
-- **SEO Optimized**: Proper meta tags and semantic HTML
+- **Responsive Design**: Fully responsive layout that works on all devices (mobile, tablet, desktop)
+- **Modern UI/UX**: Clean, professional design with smooth animations and transitions
+- **SEO Optimized**: Proper meta tags, semantic HTML, and structured content
 - **Performance**: Optimized images and efficient CSS/JS
-- **Accessibility**: Proper alt tags and semantic structure
+- **Accessibility**: Proper alt tags, semantic structure, and ARIA labels
+- **Form Handling**: Contact form with success modal (no page redirect)
+- **Horizontal Scrolling Reviews**: Interactive review section with smooth scrolling
+- **Complete Information Pages**: Warranty, installation, service, and terms pages
+
+## Pages
+
+### Main Pages
+- **Homepage** (`index.html`): Main landing page with all sections
+- **Warranty** (`pages/garantie.html`): Warranty information and terms
+- **Installation** (`pages/montaj.html`): Professional installation services
+- **Service** (`pages/service.html`): Post-sale service and maintenance
+- **Terms & Conditions** (`pages/termeni-si-conditii.html`): Legal terms and conditions
+
+### Project Pages
+- 6 detailed project showcase pages in `pages/projects/`
 
 ## Local Development
 
@@ -68,65 +84,12 @@ npx http-server -p 8000
 php -S localhost:8000
 ```
 
-## Deployment
+## Technologies Used
 
-### Static Hosting Options
-
-1. **Netlify**
-   - Drag and drop the project folder
-   - Or connect via Git
-
-2. **Vercel**
-   - Install Vercel CLI: `npm i -g vercel`
-   - Run: `vercel`
-
-3. **GitHub Pages** (Recommended)
-   
-   **Step-by-step deployment:**
-   
-   1. **Push your code to GitHub:**
-      ```bash
-      git add .
-      git commit -m "Initial commit"
-      git push origin main
-      ```
-   
-   2. **Enable GitHub Pages:**
-      - Go to your repository on GitHub
-      - Click on **Settings** (top menu)
-      - Scroll down to **Pages** in the left sidebar
-      - Under **Source**, select:
-        - **Branch**: `main`
-        - **Folder**: `/ (root)`
-      - Click **Save**
-   
-   3. **Wait for deployment:**
-      - GitHub will build and deploy your site (usually takes 1-2 minutes)
-      - You'll see a green checkmark when it's ready
-      - Your site will be available at: `https://[your-username].github.io/[repository-name]`
-   
-   4. **Custom domain (optional):**
-      - In the same Pages settings, you can add a custom domain
-      - Add a `CNAME` file in the root with your domain name
-   
-   **Note:** Make sure `index.html` is in the root of your repository!
-
-4. **Traditional Web Hosting**
-   - Upload all files via FTP/SFTP
-   - Ensure `index.html` is in the root directory
-   - Maintain folder structure
-
-### Pre-deployment Checklist
-
-- [ ] Optimize all images (compress for web)
-- [ ] Update contact information
-- [ ] Test all links and forms
-- [ ] Verify all images load correctly
-- [ ] Test on multiple browsers
-- [ ] Test responsive design on mobile devices
-- [ ] Update meta tags with actual domain
-- [ ] Set up analytics (Google Analytics, etc.)
-- [ ] Configure form submission backend (if needed)
+- **HTML5**: Semantic markup
+- **CSS3**: Modern CSS with variables, flexbox, grid, and animations
+- **Vanilla JavaScript (ES6+)**: No frameworks, pure JavaScript
+- **Google Fonts**: Inter & Poppins font families
 
 ## Browser Support
 
@@ -135,13 +98,6 @@ php -S localhost:8000
 - Safari (latest)
 - Edge (latest)
 - Mobile browsers (iOS Safari, Chrome Mobile)
-
-## Technologies Used
-
-- HTML5
-- CSS3 (with CSS Variables)
-- Vanilla JavaScript (ES6+)
-- Google Fonts (Inter & Poppins)
 
 ## Customization
 
@@ -160,14 +116,27 @@ Edit CSS variables in `css/styles.css`:
 
 ### Content
 
-- Update text content in `index.html`
-- Replace placeholder images in `images/` folders
+- Update text content in HTML files
+- Replace images in `images/` folders
 - Modify contact information in the contact section
 
-### Functionality
+### Form Submission
 
-- Form submission: Currently shows alert. Update `js/main.js` to connect to backend API
-- Image loading: Modify paths in `js/main.js` if image structure changes
+The contact form uses FormSubmit service. Update the form action in `index.html`:
+
+```html
+<form action="https://formsubmit.co/your-email@example.com" method="POST">
+```
+
+## Deployment
+
+See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
+
+Quick deployment options:
+- **Netlify**: Drag & drop deployment
+- **Vercel**: Git integration
+- **GitHub Pages**: Free static hosting
+- **Cloudflare Pages**: Fast global CDN
 
 ## License
 
@@ -176,4 +145,3 @@ Edit CSS variables in `css/styles.css`:
 ## Contact
 
 For questions about this website, contact: contact@avplastconfort.ro
-
