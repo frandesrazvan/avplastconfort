@@ -1,147 +1,46 @@
-# AV PLAST CONFORT - Website
+# AV Plast Confort website
 
-Professional website for AV PLAST CONFORT - Premium Windows and Doors company based in Târgu Mureș, Romania.
+Static site for AV Plast Confort, a PVC and aluminium windows and doors installer in Târgu Mureș. Live at https://avplastconfort.ro (Netlify).
 
-## Project Structure
+Plain HTML, one stylesheet, one script. No build step.
+
+## Structure
 
 ```
-avplastconfort/
-├── index.html                      # Main homepage
-├── css/
-│   └── styles.css                 # All styles and CSS
-├── js/
-│   └── main.js                    # JavaScript functionality
-├── images/
-│   ├── logo/
-│   │   └── logo.png               # Company logo
-│   ├── hero/
-│   │   └── hero-image.jpg         # Hero section image
-│   ├── products/                  # Product images
-│   ├── portfolio/                 # Portfolio project images
-│   └── team/                      # Team member photos
-├── pages/
-│   ├── garantie.html              # Warranty information page
-│   ├── montaj.html                # Installation services page
-│   ├── service.html               # Post-sale service page
-│   ├── termeni-si-conditii.html   # Terms and conditions page
-│   └── projects/                  # Project detail pages
-│       ├── proiect-casa-moderna-somusca.html
-│       ├── proiect-apartament-centru.html
-│       ├── proiect-vila-premium-tudor.html
-│       ├── proiect-spatiu-comercial.html
-│       ├── proiect-casa-traditionala.html
-│       └── proiect-inchidere-terasa.html
-├── README.md
-└── DEPLOYMENT.md
+index.html                  Home page (products, projects, team, reviews, contact form)
+404.html                    Not-found page (Netlify serves it automatically; uses root-relative links)
+robots.txt, sitemap.xml     For search engines. Add every new page to sitemap.xml.
+css/styles.css
+js/main.js                  Mobile menu, reviews carousel, contact form, conversion tracking
+images/
+pages/
+  ferestre-pvc.html         One page per service
+  ferestre-aluminiu.html
+  usi-de-intrare.html
+  usi-culisante.html
+  inchideri-terase.html
+  garantie.html, montaj.html, service.html, termeni-si-conditii.html
+  projects/                 One page per finished job
 ```
 
-## Features
+Every page has its own `<title>`, meta description, canonical URL and Open Graph tags. The home page also has LocalBusiness structured data (JSON-LD). Keep the phone numbers, hours and area there in sync with the Google Business Profile.
 
-- **Responsive Design**: Fully responsive layout that works on all devices (mobile, tablet, desktop)
-- **Modern UI/UX**: Clean, professional design with smooth animations and transitions
-- **SEO Optimized**: Proper meta tags, semantic HTML, and structured content
-- **Performance**: Optimized images and efficient CSS/JS
-- **Accessibility**: Proper alt tags, semantic structure, and ARIA labels
-- **Form Handling**: Contact form with success modal (no page redirect)
-- **Horizontal Scrolling Reviews**: Interactive review section with smooth scrolling
-- **Complete Information Pages**: Warranty, installation, service, and terms pages
+## Adding a page
 
-## Pages
+Copy the closest existing page, then change the title, description, canonical and `og:` URLs, the breadcrumb, and the content. Link it from the footer or from a related page, and add it to `sitemap.xml`.
 
-### Main Pages
-- **Homepage** (`index.html`): Main landing page with all sections
-- **Warranty** (`pages/garantie.html`): Warranty information and terms
-- **Installation** (`pages/montaj.html`): Professional installation services
-- **Service** (`pages/service.html`): Post-sale service and maintenance
-- **Terms & Conditions** (`pages/termeni-si-conditii.html`): Legal terms and conditions
+## Contact form
 
-### Project Pages
-- 6 detailed project showcase pages in `pages/projects/`
+The form posts to [FormSubmit](https://formsubmit.co) at `contact@avplastconfort.ro`. The first submission to a new address sends an activation email to that inbox; nothing is delivered until someone clicks the link in it. After any change to the address, send a test request and confirm it arrives.
 
-## Local Development
+## Conversion tracking
 
-### Using Python HTTP Server
+`js/main.js` sends `generate_lead` (form sent), `phone_click` and `email_click` events to GA4 (`gtag`) or Plausible if either is installed on the page. No analytics script is installed yet.
 
-```bash
-# Python 3
+## Running locally
+
+```
 python -m http.server 8000
-
-# Python 2
-python -m SimpleHTTPServer 8000
 ```
 
-Then open `http://localhost:8000` in your browser.
-
-### Using Node.js (http-server)
-
-```bash
-npx http-server -p 8000
-```
-
-### Using PHP
-
-```bash
-php -S localhost:8000
-```
-
-## Technologies Used
-
-- **HTML5**: Semantic markup
-- **CSS3**: Modern CSS with variables, flexbox, grid, and animations
-- **Vanilla JavaScript (ES6+)**: No frameworks, pure JavaScript
-- **Google Fonts**: Inter & Poppins font families
-
-## Browser Support
-
-- Chrome (latest)
-- Firefox (latest)
-- Safari (latest)
-- Edge (latest)
-- Mobile browsers (iOS Safari, Chrome Mobile)
-
-## Customization
-
-### Colors
-
-Edit CSS variables in `css/styles.css`:
-
-```css
-:root {
-    --primary: #1e3a8a;
-    --primary-light: #3b82f6;
-    --primary-dark: #1e40af;
-    /* ... */
-}
-```
-
-### Content
-
-- Update text content in HTML files
-- Replace images in `images/` folders
-- Modify contact information in the contact section
-
-### Form Submission
-
-The contact form uses FormSubmit service. Update the form action in `index.html`:
-
-```html
-<form action="https://formsubmit.co/your-email@example.com" method="POST">
-```
-
-## Deployment
-
-See [DEPLOYMENT.md](./DEPLOYMENT.md) for detailed deployment instructions.
-
-Quick deployment options:
-- **Netlify**: Drag & drop deployment
-- **Vercel**: Git integration
-- **GitHub Pages**: Free static hosting
-- **Cloudflare Pages**: Fast global CDN
-
-## License
-
-© 2026 AV PLAST CONFORT. All rights reserved.
-
-## Contact
-
-For questions about this website, contact: contact@avplastconfort.ro
+Then open http://localhost:8000. Links between pages need a server; they do not work from `file://`.
